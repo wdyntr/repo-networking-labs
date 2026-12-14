@@ -1,0 +1,245 @@
+Tentu. Kita akan membuat proyek mini seperti jaringan kantor sungguhan. Saya ingin kamu **membangun dan mengonfigurasi jaringannya sendiri**, sedangkan saya berperan sebagai pembimbing yang memberikan instruksi, memeriksa konfigurasi, dan membantu menganalisis kesalahan.
+
+Saya usulkan proyek bernama **Small Office Network Infrastructure**.
+
+# **Project: Small Office Network Infrastructure**
+
+
+
+Proyek praktik CCNA
+
+Beginner → Intermediate
+
+
+
+## **1. Skenario proyek**
+
+Bayangkan kamu bekerja sebagai IT Network Support di sebuah perusahaan kecil.
+
+Perusahaan mempunyai beberapa bagian:
+
+- Administrasi: mengelola perangkat jaringan.
+- Staff: karyawan yang menggunakan komputer kantor.
+- Guest: tamu yang menggunakan Wi-Fi.
+- Voice: telepon IP untuk komunikasi internal.
+
+Perusahaan meminta kamu membangun jaringan yang memenuhi kebutuhan berikut:
+
+1. Setiap bagian memiliki jaringan yang terpisah menggunakan VLAN.
+2. Antar-VLAN tetap bisa saling berkomunikasi melalui router.
+3. Komputer dan IP Phone mendapatkan IP address secara otomatis.
+4. Jaringan Wi-Fi memiliki SSID Staff dan Guest.
+5. Switch dan router dapat dikelola melalui SSH.
+6. Jaringan juga mendukung IPv6.
+7. Jika terjadi gangguan, kamu mampu mengidentifikasi dan memperbaikinya.
+
+Kita akan menggunakan Lab4Net untuk praktik konfigurasi dan pengujian. Lab4Net menyediakan konsol bergaya Cisco IOS, visualisasi perjalanan paket, serta pemeriksaan hasil konfigurasi melalui fitur Grade.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://yasukeblk.github.io\&sz=32)
+
+yasukeblk.github.io
+
+
+
+## **2. Gambaran topologi**
+
+Berikut rancangan jaringan yang akan kita bangun secara bertahap.
+
+**R1**
+
+Router / DHCP Server
+
+Trunk 802.1Q
+
+**SW1**
+
+Core Access Switch
+
+**Admin PC**
+
+VLAN 10
+
+**SW2**
+
+Trunk
+
+Switch tambahan
+
+**AP1 + WLC1**
+
+Wi-Fi
+
+**Staff PC**
+
+VLAN 20
+
+**Guest Laptop**
+
+VLAN 30
+
+**IP Phone + PC**
+
+VLAN 40 Voice
+
+Topologi konseptual proyek. SW1 menghubungkan router, switch tambahan, dan WLC. AP melayani perangkat wireless melalui WLC.
+
+## **3. Pembagian VLAN**
+
+Kita gunakan empat VLAN utama.
+
+| VLAN ID | Nama       | Kegunaan                                 |
+| ------- | ---------- | ---------------------------------------- |
+| 10      | MANAGEMENT | Admin dan pengelolaan perangkat jaringan |
+| 20      | STAFF      | Komputer karyawan dan Wi-Fi Staff        |
+| 30      | GUEST      | Wi-Fi pengunjung                         |
+| 40      | VOICE      | IP Phone                                 |
+
+Dengan pembagian tersebut, komputer Staff tidak berada dalam broadcast domain yang sama dengan Guest maupun Voice.
+
+## **4. Materi yang akan kita praktikkan**
+
+Saya susun menjadi beberapa tahap supaya pengetahuan yang sebelumnya kamu pelajari dapat digunakan kembali.
+
+1. **Tahap 1 — Network Planning**
+   - Menghitung subnet menggunakan VLSM.
+   - Menentukan network address, subnet mask, gateway, dan broadcast address.
+   - Membuat IPv4 addressing plan.
+2. **Tahap 2 — Basic Device Configuration**
+   - Hostname router dan switch.
+   - Console, enable secret, dan VTY.
+   - SSH dan penyimpanan konfigurasi.
+3. **Tahap 3 — Switching Configuration**
+   - Membuat VLAN.
+   - Mengatur access port.
+   - Mengatur trunk, native VLAN, dan allowed VLAN.
+   - Melihat MAC address table.
+   - PortFast pada port endpoint.
+4. **Tahap 4 — Routing dan DHCP**
+   - Router-on-a-stick.
+   - Subinterface dan 802.1Q.
+   - Inter-VLAN routing.
+   - DHCP server, DORA, dan DHCP relay pada pengembangan jaringan cabang.
+5. **Tahap 5 — Voice VLAN**
+   - Menggabungkan koneksi PC dan IP Phone dalam satu port switch.
+   - Memisahkan Data VLAN dan Voice VLAN.
+   - Menguji DHCP pada kedua perangkat.
+6. **Tahap 6 — Wireless LAN**
+   - AP dan WLC.
+   - CAPWAP.
+   - SSID Staff dan Guest.
+   - WPA2 dan pemetaan WLAN ke VLAN.
+7. **Tahap 7 — IPv6**
+   - GUA dan link-local.
+   - SLAAC dan Router Advertisement.
+   - Neighbor Discovery dan DAD.
+   - Pengujian komunikasi IPv6.
+8. **Tahap 8 — Troubleshooting**
+   - Gangguan VLAN dan trunk.
+   - Salah konfigurasi gateway atau IP.
+   - Interface shutdown.
+   - DHCP gagal memberikan IP.
+   - Gangguan koneksi wireless dan routing.
+
+Materi wireless akan mengikuti konsep AP dan WLC yang telah kamu pelajari di Lab4Net, termasuk AP pada access port management VLAN serta WLC pada trunk dengan native VLAN yang sesuai.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://yasukeblk.github.io\&sz=32)
+
+Lab4Net
+
+
+
+Kita juga akan menambahkan dua latihan pengembangan:
+
+- **Virtualization & Cloud:** merancang server kantor sebagai VM di atas hypervisor dan memahami pemetaan virtual switch ke VLAN. Bagian ini berupa latihan desain karena tidak harus disimulasikan sebagai perangkat tersendiri.
+- **DHCP Relay:** menambahkan jaringan cabang dan router kedua agar kamu berlatih meneruskan DHCP broadcast ke server di jaringan berbeda.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://yasukeblk.github.io\&sz=32)
+
+  Lab4Net
+
+
+
+# **Mulai praktik: Tahap 1 — Network Planning**
+
+Sebelum menyentuh konfigurasi router dan switch, seorang Network Engineer harus merencanakan IP address terlebih dahulu.
+
+Perusahaan memberikan satu blok alamat:
+
+NETWORK BLOCK YANG TERSEDIA
+
+# **192.168.100.0/24**
+
+Kamu harus membaginya menggunakan VLSM.
+
+Kebutuhan perangkat setiap VLAN:
+
+| VLAN | Departemen | Kebutuhan host |
+| ---- | ---------- | -------------- |
+| 10   | Management | 20 host        |
+| 20   | Staff      | 50 host        |
+| 30   | Guest      | 20 host        |
+| 40   | Voice      | 10 host        |
+
+**Tugas kamu:**
+
+Tentukan subnet untuk masing-masing VLAN. Ingat, gunakan VLSM dengan mengalokasikan subnet terbesar terlebih dahulu.
+
+Isi tabel berikut berdasarkan perhitunganmu.
+
+**Worksheet VLSM**
+
+4 subnet
+
+**VLAN 10 — Management**
+
+Prefix
+
+Network address
+
+Subnet mask
+
+Default gateway
+
+Broadcast address
+
+**VLAN 20 — Staff**
+
+Prefix
+
+Network address
+
+Subnet mask
+
+Default gateway
+
+Broadcast address
+
+**VLAN 30 — Guest**
+
+Prefix
+
+Network address
+
+Subnet mask
+
+Default gateway
+
+Broadcast address
+
+**VLAN 40 — Voice**
+
+Prefix
+
+Network address
+
+Subnet mask
+
+Default gateway
+
+Broadcast address
+
+Kirim hasil perhitungan untuk diperiksa
+
+**Aturan latihan kita:** saya tidak akan langsung memberikan seluruh konfigurasi. Kamu akan mencoba terlebih dahulu, kemudian saya periksa dan jelaskan apabila ada kesalahan. Dengan begitu, kamu tidak hanya hafal perintah Cisco, tetapi juga memahami alasan di balik konfigurasinya.
+
+Setelah tahap VLSM selesai, kita lanjutkan ke konfigurasi perangkat pertama.

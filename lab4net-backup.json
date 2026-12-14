@@ -1,0 +1,1229 @@
+{
+ "format": "lab4net",
+ "version": 2,
+ "exported": 1797254175926,
+ "data": {
+  "v2": {
+   "v": 2,
+   "settings": {
+    "theme": "dark",
+    "motion": "auto",
+    "consoleTheme": "match",
+    "pace": "fast",
+    "guideDefault": false,
+    "addrsDefault": false,
+    "sidebarInLabs": "auto"
+   },
+   "labs": {
+    "basic-device-setup": {
+     "done": true,
+     "grade": "B",
+     "doneAt": 1796286729692,
+     "run": {
+      "errs": 10,
+      "checks": 6,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 55,
+      "shown": 3
+     }
+    },
+    "switch-management-access": {
+     "done": true,
+     "grade": "B",
+     "doneAt": 1796377926740,
+     "run": {
+      "errs": 5,
+      "checks": 12,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 55,
+      "shown": 4
+     }
+    },
+    "vlans-and-access-ports": {
+     "done": true,
+     "grade": "S",
+     "doneAt": 1796381230846,
+     "run": {
+      "errs": 3,
+      "checks": 4,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 24
+     }
+    },
+    "dhcp-server-and-relay": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1796398042291,
+     "run": {
+      "errs": 1,
+      "checks": 10,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 34,
+      "shown": 2
+     }
+    },
+    "ipv6-addressing": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1796445029541,
+     "run": {
+      "errs": 12,
+      "checks": 6,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 38,
+      "shown": 1
+     }
+    },
+    "wiring-a-wireless-lan": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1796631425791,
+     "run": {
+      "errs": 0,
+      "checks": 0,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": false,
+      "cmds": 0
+     }
+    },
+    "802-1q-trunking": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1796791470481,
+     "run": {
+      "errs": 7,
+      "checks": 6,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 50
+     }
+    },
+    "native-vlan-and-allowed-vlans-on-trunks": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1796800388349,
+     "run": {
+      "errs": 5,
+      "checks": 6,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 35
+     }
+    },
+    "voice-vlan": {
+     "done": true,
+     "grade": "S",
+     "doneAt": 1796821048198,
+     "run": {
+      "errs": 0,
+      "checks": 14,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 26
+     }
+    },
+    "router-on-a-stick": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1797211656510,
+     "run": {
+      "errs": 5,
+      "checks": 3,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": true,
+      "cmds": 30
+     }
+    }
+   },
+   "lessons": {
+    "cables-interfaces-and-their-faults": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796179507977
+    },
+    "tcp-and-udp": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796179572310
+    },
+    "binary-and-the-powers-of-two": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796179698634
+    },
+    "ipv4-addresses-subnets-and-private-ranges": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796179866443
+    },
+    "subnetting-questions-the-exam-asks": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796180029329
+    },
+    "vlsm-subnets-of-different-sizes": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796202635641
+    },
+    "how-a-switch-forwards-frames": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796203154299
+    },
+    "arp-and-the-journey-of-a-packet": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796203446687
+    },
+    "basic-device-setup": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796205154572
+    },
+    "switch-management-access": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796286875877
+    },
+    "vlans-and-access-ports": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796380456114
+    },
+    "dhcp-server-and-relay": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796382578992
+    },
+    "ipv6-addressing": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796398080316
+    },
+    "ipv6-neighbor-discovery": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796448114813
+    },
+    "wireless-principles": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796465033459
+    },
+    "wiring-a-wireless-lan": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796465115829
+    },
+    "virtualization-and-the-cloud": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796631459398
+    },
+    "finding-a-fault-step-by-step": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796641789951
+    },
+    "802-1q-trunking": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796716941874
+    },
+    "native-vlan-and-allowed-vlans-on-trunks": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796792011185
+    },
+    "voice-vlan": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "readAt": 1796800407406
+    },
+    "router-on-a-stick": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+     },
+     "readAt": 1796822495127
+    }
+   },
+   "quiz": {
+    "rev": 2,
+    "answers": {}
+   },
+   "automation": {
+    "answers": {}
+   },
+   "readouts": {
+    "answers": {}
+   },
+   "cards": {
+    "v": 1,
+    "s": {}
+   },
+   "review": {
+    "v": 1,
+    "s": {
+     "router-on-a-stick#2": [
+      0,
+      20802
+     ],
+     "router-on-a-stick#3": [
+      0,
+      20802
+     ]
+    }
+   },
+   "mock": {
+    "current": null,
+    "history": []
+   },
+   "subnet": {
+    "right": 0,
+    "total": 0
+   },
+   "exam": {
+    "current": null,
+    "history": []
+   },
+   "ui": {
+    "sidebar": "open",
+    "sidebarLab": null,
+    "layout": "stacked",
+    "panes": {
+     "stacked": {
+      "map": 0.48579
+     },
+     "side": {}
+    },
+    "collapsed": {},
+    "lastLab": "wiring-a-wireless-lan",
+    "recent": [
+     "wiring-a-wireless-lan",
+     "router-on-a-stick",
+     "voice-vlan"
+    ],
+    "landingSeen": true,
+    "addrPinned": false,
+    "hints": {
+     "stepTip": true
+    },
+    "seenLesson": {},
+    "backup": {
+     "at": 1797211715226,
+     "labs": 10,
+     "shown": 10,
+     "lab": null
+    }
+   },
+   "migrated": {
+    "from": "none",
+    "at": 1795923488513,
+    "labs": 0,
+    "lessons": 0,
+    "told": true
+   }
+  },
+  "work": {
+   "wiring-a-wireless-lan": {
+    "journal": [],
+    "tasks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  "sandbox": {
+   "devs": [
+    {
+     "name": "R1",
+     "type": "router",
+     "x": 736,
+     "y": 70
+    },
+    {
+     "name": "SW1",
+     "type": "switch",
+     "x": 736,
+     "y": 190
+    },
+    {
+     "name": "PC1",
+     "type": "pc",
+     "x": 393,
+     "y": 309
+    },
+    {
+     "name": "PC2",
+     "type": "pc",
+     "x": 1045,
+     "y": 300
+    },
+    {
+     "name": "PC4",
+     "type": "pc",
+     "x": 569,
+     "y": 400
+    },
+    {
+     "name": "PC3",
+     "type": "pc",
+     "x": 917,
+     "y": 406
+    }
+   ],
+   "links": [
+    {
+     "a": "SW1",
+     "ai": "FastEthernet0/1",
+     "b": "PC1",
+     "bi": "FastEthernet0"
+    },
+    {
+     "a": "SW1",
+     "ai": "FastEthernet0/2",
+     "b": "PC2",
+     "bi": "FastEthernet0"
+    },
+    {
+     "a": "SW1",
+     "ai": "GigabitEthernet0/1",
+     "b": "R1",
+     "bi": "GigabitEthernet0/0"
+    },
+    {
+     "a": "SW1",
+     "ai": "FastEthernet0/3",
+     "b": "PC3",
+     "bi": "FastEthernet0"
+    },
+    {
+     "a": "SW1",
+     "ai": "FastEthernet0/4",
+     "b": "PC4",
+     "bi": "FastEthernet0"
+    }
+   ],
+   "notes": [],
+   "view": {
+    "x": 0,
+    "y": 10,
+    "w": 1472.8294573643411
+   },
+   "goal": null,
+   "goalDone": false,
+   "journal": [
+    {
+     "device": "SW1",
+     "line": "enable",
+     "t": 1797235456213
+    },
+    {
+     "device": "SW1",
+     "line": "conf t",
+     "t": 1797235457890
+    },
+    {
+     "device": "SW1",
+     "line": "interface g0/0",
+     "t": 1797235466863
+    },
+    {
+     "device": "SW1",
+     "line": "interface g0/1",
+     "t": 1797235485375
+    },
+    {
+     "device": "SW1",
+     "line": "no shutdown",
+     "t": 1797235491592
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235494161
+    },
+    {
+     "device": "SW1",
+     "line": "interface g0/1",
+     "t": 1797235504027
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode trunk",
+     "t": 1797235513638
+    },
+    {
+     "device": "SW1",
+     "line": "switchport trunk allowed vlan 10,20,30,40",
+     "t": 1797235528984
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235531106
+    },
+    {
+     "device": "R1",
+     "line": "enable",
+     "t": 1797235545276
+    },
+    {
+     "device": "R1",
+     "line": "conf t",
+     "t": 1797235547388
+    },
+    {
+     "device": "R1",
+     "line": "interface g0/0",
+     "t": 1797235553515
+    },
+    {
+     "device": "R1",
+     "line": "no shutdown",
+     "t": 1797235560093
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797235567300
+    },
+    {
+     "device": "SW1",
+     "line": "vlan 10 ",
+     "t": 1797235666580
+    },
+    {
+     "device": "SW1",
+     "line": "name Management",
+     "t": 1797235711802
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235713408
+    },
+    {
+     "device": "SW1",
+     "line": "vlan 20 ",
+     "t": 1797235716746
+    },
+    {
+     "device": "SW1",
+     "line": "name Staff",
+     "t": 1797235724357
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235725751
+    },
+    {
+     "device": "SW1",
+     "line": "vlan 30",
+     "t": 1797235728383
+    },
+    {
+     "device": "SW1",
+     "line": "name Guest",
+     "t": 1797235735339
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235736980
+    },
+    {
+     "device": "SW1",
+     "line": "vlan 40",
+     "t": 1797235738892
+    },
+    {
+     "device": "SW1",
+     "line": "name Voice",
+     "t": 1797235744284
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235745724
+    },
+    {
+     "device": "SW1",
+     "line": "interface f0/1",
+     "t": 1797235776701
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode access",
+     "t": 1797235785463
+    },
+    {
+     "device": "SW1",
+     "line": "switchport access vlan 10",
+     "t": 1797235804092
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235807174
+    },
+    {
+     "device": "SW1",
+     "line": "interface f0/2",
+     "t": 1797235812200
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode access ",
+     "t": 1797235818788
+    },
+    {
+     "device": "SW1",
+     "line": "switchport access vlan 20",
+     "t": 1797235825339
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235826603
+    },
+    {
+     "device": "SW1",
+     "line": "interface f0/3",
+     "t": 1797235836966
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode access",
+     "t": 1797235845091
+    },
+    {
+     "device": "SW1",
+     "line": "switchport access vlan 30",
+     "t": 1797235857367
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235859133
+    },
+    {
+     "device": "SW1",
+     "line": "interface f0/4",
+     "t": 1797235865387
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode access ",
+     "t": 1797235871463
+    },
+    {
+     "device": "SW1",
+     "line": "switchport access vlan 40",
+     "t": 1797235879185
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797235880644
+    },
+    {
+     "device": "PC1",
+     "line": "ipconfig",
+     "t": 1797235892303
+    },
+    {
+     "device": "SW1",
+     "line": "end",
+     "t": 1797235940608
+    },
+    {
+     "device": "SW1",
+     "line": "show vlan brief",
+     "t": 1797235946800
+    },
+    {
+     "device": "SW1",
+     "line": "conf ",
+     "t": 1797235954515
+    },
+    {
+     "device": "SW1",
+     "line": "conf t",
+     "t": 1797235956927
+    },
+    {
+     "device": "SW1",
+     "line": "interface g0/1",
+     "t": 1797235993776
+    },
+    {
+     "device": "SW1",
+     "line": "switchport mode trunk",
+     "t": 1797235999328
+    },
+    {
+     "device": "SW1",
+     "line": "switchport trunk allowed vlan 10,20,30,40",
+     "t": 1797236012162
+    },
+    {
+     "device": "SW1",
+     "line": "exit",
+     "t": 1797236014215
+    },
+    {
+     "device": "SW1",
+     "line": "show interface trunk",
+     "t": 1797236252169
+    },
+    {
+     "device": "SW1",
+     "line": "end",
+     "t": 1797236253730
+    },
+    {
+     "device": "SW1",
+     "line": "show interface trunk",
+     "t": 1797236258688
+    },
+    {
+     "device": "SW1",
+     "line": "show interface status",
+     "t": 1797236284144
+    },
+    {
+     "device": "R1",
+     "line": "end",
+     "t": 1797236313749
+    },
+    {
+     "device": "R1",
+     "line": "show ip interface brief",
+     "t": 1797236325675
+    },
+    {
+     "device": "R1",
+     "line": "conf t",
+     "t": 1797236378858
+    },
+    {
+     "device": "R1",
+     "line": "interface g0/0.10",
+     "t": 1797236389007
+    },
+    {
+     "device": "R1",
+     "line": "encapsulation dot1q 10",
+     "t": 1797236412637
+    },
+    {
+     "device": "R1",
+     "line": "ip address 172.16.40.129 255.255.255.224",
+     "t": 1797237486019
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797237490725
+    },
+    {
+     "device": "R1",
+     "line": "interface g0/0.20",
+     "t": 1797237498751
+    },
+    {
+     "device": "R1",
+     "line": "encapsulation dot1q 20",
+     "t": 1797237510534
+    },
+    {
+     "device": "R1",
+     "line": "ip address 172.16.40.1 255.255.255.128",
+     "t": 1797237541535
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797237543029
+    },
+    {
+     "device": "R1",
+     "line": "interface g0/0.30",
+     "t": 1797237549714
+    },
+    {
+     "device": "R1",
+     "line": "encapsulation dot1q 30",
+     "t": 1797237558946
+    },
+    {
+     "device": "R1",
+     "line": "ip address 172.16.40.161 255.255.255.224",
+     "t": 1797237581548
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797237582925
+    },
+    {
+     "device": "R1",
+     "line": "interface g0/0.40",
+     "t": 1797237593505
+    },
+    {
+     "device": "R1",
+     "line": "encapsulation dot1q 40",
+     "t": 1797237603323
+    },
+    {
+     "device": "R1",
+     "line": "ip address 172.16.40.193 255.255.255.240",
+     "t": 1797237622029
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797237623423
+    },
+    {
+     "device": "R1",
+     "line": "end",
+     "t": 1797237629116
+    },
+    {
+     "device": "R1",
+     "line": "show ip interface brief",
+     "t": 1797237637818
+    },
+    {
+     "device": "R1",
+     "line": "show ip route",
+     "t": 1797237685816
+    },
+    {
+     "device": "PC1",
+     "line": "ipconfig",
+     "t": 1797237702933
+    },
+    {
+     "device": "PC2",
+     "line": "ipconfig",
+     "t": 1797237795362
+    },
+    {
+     "device": "R1",
+     "line": "show interface trunk",
+     "t": 1797237866911
+    },
+    {
+     "device": "SW1",
+     "line": "show interface trunk",
+     "t": 1797237876087
+    },
+    {
+     "device": "R1",
+     "line": "show ip interface brief",
+     "t": 1797237897764
+    },
+    {
+     "device": "R1",
+     "line": "show running-config",
+     "t": 1797237963586
+    },
+    {
+     "device": "PC1",
+     "line": "ipconfig /renew",
+     "t": 1797238382159
+    },
+    {
+     "device": "R1",
+     "line": "enable",
+     "t": 1797238497728
+    },
+    {
+     "device": "R1",
+     "line": "conf t",
+     "t": 1797238499589
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp excluded-address 172.16.40.129",
+     "t": 1797238527539
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp excluded--address 172.16.40.1",
+     "t": 1797238549293
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp excluded-address 172.16.40.1",
+     "t": 1797238557657
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp exluded-address 172.16.40.161",
+     "t": 1797238573734
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp excluded-address 172.16.40.161",
+     "t": 1797238578980
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp excluded-address 172.16.40.193",
+     "t": 1797238594496
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp pool Management ",
+     "t": 1797238630105
+    },
+    {
+     "device": "R1",
+     "line": "network 172.16.40.128 255.255.255.224",
+     "t": 1797238657877
+    },
+    {
+     "device": "R1",
+     "line": "default router 172.16.40.129",
+     "t": 1797238683026
+    },
+    {
+     "device": "R1",
+     "line": "default-router 172.16.40.129",
+     "t": 1797238689995
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797238691627
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp pool Staff",
+     "t": 1797240457831
+    },
+    {
+     "device": "R1",
+     "line": "network 172.16.40.0 255.255.255.128",
+     "t": 1797240495099
+    },
+    {
+     "device": "R1",
+     "line": "default-router 172.16.40.1",
+     "t": 1797240505473
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797240508151
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp pool Guest",
+     "t": 1797240523016
+    },
+    {
+     "device": "R1",
+     "line": "network 172.16.40.160 255.255.255.224",
+     "t": 1797240603659
+    },
+    {
+     "device": "R1",
+     "line": "default-router 172.16.40.161",
+     "t": 1797240612950
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797240615853
+    },
+    {
+     "device": "R1",
+     "line": "ip dhcp pool Voice",
+     "t": 1797240644702
+    },
+    {
+     "device": "R1",
+     "line": "network 172.16.40.192 255.255.255.240",
+     "t": 1797240659405
+    },
+    {
+     "device": "R1",
+     "line": "default-router 172.16.40.193",
+     "t": 1797240676158
+    },
+    {
+     "device": "R1",
+     "line": "exit",
+     "t": 1797240677698
+    },
+    {
+     "device": "PC1",
+     "line": "ipconfig /renew",
+     "t": 1797240682164
+    },
+    {
+     "device": "PC2",
+     "line": "ipconfig /renew",
+     "t": 1797240693519
+    },
+    {
+     "device": "PC3",
+     "line": "ipconfig /renew",
+     "t": 1797240713996
+    },
+    {
+     "device": "PC4",
+     "line": "ipconfig /renew",
+     "t": 1797240724054
+    },
+    {
+     "device": "PC4",
+     "line": "ipconfig",
+     "t": 1797240728995
+    },
+    {
+     "device": "PC1",
+     "line": "ping 172.16.40.130",
+     "t": 1797240751550
+    },
+    {
+     "device": "PC1",
+     "line": "ping 172.16.40.2",
+     "t": 1797240755506
+    },
+    {
+     "device": "PC1",
+     "line": "ping 172.16.40.2",
+     "t": 1797240760561
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.2",
+     "t": 1797240777858
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.130",
+     "t": 1797240781263
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.193",
+     "t": 1797240795733
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.194",
+     "t": 1797240803485
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.194",
+     "t": 1797240807423
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.162",
+     "t": 1797240813527
+    },
+    {
+     "device": "PC2",
+     "line": "ping 172.16.40.162",
+     "t": 1797240817146
+    },
+    {
+     "device": "PC4",
+     "line": "ping 172.16.40.130",
+     "t": 1797240836300
+    },
+    {
+     "device": "PC4",
+     "line": "ping 172.16.40.162",
+     "t": 1797240843528
+    },
+    {
+     "device": "PC4",
+     "line": "ping 172.16.40.2",
+     "t": 1797240848388
+    },
+    {
+     "device": "PC3",
+     "line": "ping 172.16.40.130",
+     "t": 1797240858989
+    },
+    {
+     "device": "PC3",
+     "line": "ping 172.16.40.194",
+     "t": 1797240864688
+    },
+    {
+     "device": "PC3",
+     "line": "ping 172.16.40.2",
+     "t": 1797240869037
+    }
+   ],
+   "sel": "PC4"
+  }
+ }
+}
