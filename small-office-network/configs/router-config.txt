@@ -1,0 +1,109 @@
+DEVICE: ROUTER0
+=========================================
+
+enable
+configure terminal
+
+==========================================
+physical interface 
+==========================================
+
+interface g0/0/0
+no shutdown
+exit
+
+==========================================
+VLAN 10 - Management 
+Network: 172.16.40.128/27
+Gateway: 172.16.40.129
+==========================================
+
+interface g0/0/0.10 
+encapsulation dot1Q 10
+ip address 172.16.40.129 255.255.255.224
+exit
+
+==========================================
+VLAN 20 - Staff 
+Network: 172.16.40.0/25
+Gateway: 172.16.40.1
+==========================================
+
+interface g0/0/0.20
+encapsulation dot1Q 20
+ip address 172.16.40.1 255.255.255.128
+exit
+
+==========================================
+VLAN 30 - Guest 
+Network: 172.16.40.160/27
+Gateway: 172.16.40.161
+==========================================
+
+interface g0/0/0.30
+encapsulation dot1Q 30
+ip address 172.16.40.161 255.255.255.224
+exit
+
+==========================================
+VLAN 40 - Voice
+Network: 172.16.40.192/28
+Gateway: 172.16.40.193
+==========================================
+
+interface g0/0/0.40
+encapsulation dot1Q 40
+ip address 172.16.40.193 255.255.255.240
+exit
+
+==========================================
+DHCP EXCLUDED ADDRESSES
+==========================================
+
+ip dhcp excluded-address 172.16.40.129 172.16.40.131 (rentang nilai .129-.131)
+ip dhcp excluded-address 172.16.40.1
+ip dhcp excluded-address 172.16.40.161
+ip dhcp excluded-address 172.16.40.193
+
+==========================================
+DHCP POOL - VLAN 10 Management
+==========================================
+
+ip dhcp pool Management
+network 172.16.40.128 255.255.255.224
+default-router 172.16.40.129
+exit
+
+==========================================
+DHCP POOL - VLAN 20 Staff
+==========================================
+
+ip dhcp pool Staff
+network 172.16.40.0 255.255.255.128
+default-router 172.16.40.1
+exit
+
+==========================================
+DHCP POOL - VLAN 30 Guest
+==========================================
+
+ip dhcp pool Guest
+network 172.16.40.160 255.255.255.224
+default-router 172.16.40.161
+exit
+
+==========================================
+DHCP POOL - VLAN 40 Voice
+==========================================
+
+ip dhcp pool Voice
+network 172.16.40.192 255.255.255.240
+default-router 172.16.40.193
+exit
+
+==========================================
+save konfigurasi
+==========================================
+
+end
+copy running-config startup-config

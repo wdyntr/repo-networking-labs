@@ -1,0 +1,127 @@
+Device: SWITCH0
+Function: VLAN, TRUNK & SECURE SSH
+==========================================
+
+enable
+configure terminal
+
+Set hostname
+hostname SW1
+
+==========================================
+Konfigurasi VLAN
+==========================================
+
+vlan 10
+name MANAGEMENT
+exit
+
+vlan 20
+name STAFF
+exit
+
+vlan 30
+name GUEST
+exit
+
+vlan 40
+name VOICE
+exit
+
+==========================================
+Access Port Configuration
+==========================================
+
+VLAN 10 - Admin PC
+interface f0/1
+switchport mode access
+switchport access vlan 10
+exit
+
+VLAN 20 - Staff Laptop
+interface f0/2
+switchport mode access
+switchport access vlan 20
+exit
+
+VLAN 30 - Guest PC
+interface f0/3
+switchport mode access
+switchport access vlan 30
+exit
+
+VLAN 40 - Voice vlan endpoint
+interface f0/4
+switchport mode access
+switchport access vlan 40
+exit
+
+==========================================
+Trunk Configuration
+Connection: SW1 Gi0/1 <-> R1 G0/0/0
+==========================================
+
+interface g0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40
+exit
+
+==========================================
+Swtich Management SVI
+VLAN 10 - Management
+==========================================
+
+interface vlan 10
+ip address 172.16.40.130 255.255.255.224
+no shutdown
+exit
+
+Default gateway untuk management
+ip default-gateway 172.16.40.129
+
+==========================================
+SSH Configuration
+==========================================
+
+enable secret (password)
+
+Local SSH user
+username netadmin secret (password)
+
+Domain name 
+ip domain-name office.local
+
+Generate RSA key
+crypto key generate rsa
+
+Enable SSH version 2
+ip ssh version 2
+
+==========================================
+SSH Access Control List 
+Only Administrator PC is allowed
+Admin IP: 172.16.40.131
+==========================================
+
+ip access-list standard SSH-ADMIN-ONLY
+permit host 172.16.40.131
+deny any
+exit
+
+==========================================
+VTY Configuration
+VTY 0-4: 5 virtual terminal lines
+==========================================
+
+line vty 0 4
+login local
+transport input ssh
+access-class SSH-ADMIN-ONLY in
+exit
+
+==========================================
+save konfigurasi
+==========================================
+
+end
+copy running-config startup-config
