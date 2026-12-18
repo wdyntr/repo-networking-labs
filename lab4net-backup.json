@@ -1,7 +1,7 @@
 {
  "format": "lab4net",
  "version": 2,
- "exported": 1797254175926,
+ "exported": 1797556217869,
  "data": {
   "v2": {
    "v": 2,
@@ -150,13 +150,28 @@
      "grade": "A",
      "doneAt": 1797211656510,
      "run": {
-      "errs": 5,
-      "checks": 3,
+      "errs": 0,
+      "checks": 0,
+      "help": false,
+      "walk": false,
+      "valid": true,
+      "done": false,
+      "cmds": 0
+     }
+    },
+    "inter-vlan-routing-on-a-layer-3-switch": {
+     "done": true,
+     "grade": "A",
+     "doneAt": 1797527951680,
+     "run": {
+      "errs": 4,
+      "checks": 13,
       "help": false,
       "walk": false,
       "valid": true,
       "done": true,
-      "cmds": 30
+      "cmds": 39,
+      "shown": 1
      }
     }
    },
@@ -395,6 +410,16 @@
       "4": true
      },
      "readAt": 1796822495127
+    },
+    "inter-vlan-routing-on-a-layer-3-switch": {
+     "read": true,
+     "quiz": {
+      "0": true,
+      "1": true,
+      "2": false,
+      "3": true
+     },
+     "readAt": 1797519227750
     }
    },
    "quiz": {
@@ -421,6 +446,10 @@
      "router-on-a-stick#3": [
       0,
       20802
+     ],
+     "inter-vlan-routing-on-a-layer-3-switch#2": [
+      0,
+      20805
      ]
     }
    },
@@ -447,11 +476,11 @@
      "side": {}
     },
     "collapsed": {},
-    "lastLab": "wiring-a-wireless-lan",
+    "lastLab": "inter-vlan-routing-on-a-layer-3-switch",
     "recent": [
-     "wiring-a-wireless-lan",
+     "inter-vlan-routing-on-a-layer-3-switch",
      "router-on-a-stick",
-     "voice-vlan"
+     "wiring-a-wireless-lan"
     ],
     "landingSeen": true,
     "addrPinned": false,
@@ -460,8 +489,8 @@
     },
     "seenLesson": {},
     "backup": {
-     "at": 1797211715226,
-     "labs": 10,
+     "at": 1797556203914,
+     "labs": 11,
      "shown": 10,
      "lab": null
     }
@@ -477,6 +506,223 @@
   "work": {
    "wiring-a-wireless-lan": {
     "journal": [],
+    "tasks": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "router-on-a-stick": {
+    "journal": [],
+    "tasks": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "inter-vlan-routing-on-a-layer-3-switch": {
+    "journal": [
+     {
+      "device": "DSW1",
+      "line": "enable",
+      "t": 1797519358965
+     },
+     {
+      "device": "DSW1",
+      "line": "show ip route",
+      "t": 1797519365037
+     },
+     {
+      "device": "PC1",
+      "line": "ping 192.168.20.12",
+      "t": 1797519384686
+     },
+     {
+      "device": "DSW1",
+      "line": "conf t",
+      "t": 1797519402227
+     },
+     {
+      "device": "DSW1",
+      "line": "ip routing",
+      "t": 1797519407306
+     },
+     {
+      "device": "DSW1",
+      "line": "interface vlan 10",
+      "t": 1797519415562
+     },
+     {
+      "device": "DSW1",
+      "line": "ip address 192.168.10.1 255.255.255.0",
+      "t": 1797519430271
+     },
+     {
+      "device": "DSW1",
+      "line": "exit",
+      "t": 1797519432197
+     },
+     {
+      "device": "DSW1",
+      "line": "vlan 20",
+      "t": 1797519436317
+     },
+     {
+      "device": "DSW1",
+      "line": "ip address 192.168.20.1 255.255.255.0",
+      "t": 1797519447919
+     },
+     {
+      "device": "DSW1",
+      "line": "ip address 192.168.20.1 255.255.255.0",
+      "t": 1797519461231
+     },
+     {
+      "device": "DSW1",
+      "line": "exit",
+      "t": 1797519492109
+     },
+     {
+      "device": "DSW1",
+      "line": "interface vlan 20",
+      "t": 1797519499062
+     },
+     {
+      "device": "DSW1",
+      "line": "ip address 192.168.20.1 255.255.255.0",
+      "t": 1797519508655
+     },
+     {
+      "device": "DSW1",
+      "line": "interface g0/2",
+      "t": 1797527657198
+     },
+     {
+      "device": "DSW1",
+      "line": "ext",
+      "t": 1797527661656
+     },
+     {
+      "device": "DSW1",
+      "line": "exit",
+      "t": 1797527662995
+     },
+     {
+      "device": "DSW1",
+      "line": "interface g0/2",
+      "t": 1797527668482
+     },
+     {
+      "device": "DSW1",
+      "line": "no switchport",
+      "t": 1797527679406
+     },
+     {
+      "device": "DSW1",
+      "line": "ip address 10.0.0.1 255.255.255.252",
+      "t": 1797527734174
+     },
+     {
+      "device": "DSW1",
+      "line": "no shutdown",
+      "t": 1797527737698
+     },
+     {
+      "device": "DSW1",
+      "line": "exit",
+      "t": 1797527739776
+     },
+     {
+      "device": "DSW1",
+      "line": "show i proute",
+      "t": 1797527747187
+     },
+     {
+      "device": "DSW1",
+      "line": "end",
+      "t": 1797527749416
+     },
+     {
+      "device": "DSW1",
+      "line": "show ip route",
+      "t": 1797527752450
+     },
+     {
+      "device": "DSW1",
+      "line": "conf t",
+      "t": 1797527797577
+     },
+     {
+      "device": "DSW1",
+      "line": "interface g0/2",
+      "t": 1797527803308
+     },
+     {
+      "device": "DSW1",
+      "line": "ip route 0.0.0.0 0.0.0.0 10.0.0.2",
+      "t": 1797527832722
+     },
+     {
+      "device": "DSW1",
+      "line": "end",
+      "t": 1797527838450
+     },
+     {
+      "device": "DSW1",
+      "line": "show ip route",
+      "t": 1797527841890
+     },
+     {
+      "device": "DSW1",
+      "line": "show vlan brief",
+      "t": 1797527852456
+     },
+     {
+      "device": "PC1",
+      "line": "ping 192.168.20.12",
+      "t": 1797527863615
+     },
+     {
+      "device": "PC1",
+      "line": "ping 192.168.20.12",
+      "t": 1797527867104
+     },
+     {
+      "device": "PC1",
+      "line": "ping 192.168.20.12",
+      "t": 1797527882301
+     },
+     {
+      "device": "PC3",
+      "line": "ping 203.0.113.1",
+      "t": 1797527895510
+     },
+     {
+      "device": "PC3",
+      "line": "ping 203.0.113.1",
+      "t": 1797527899801
+     },
+     {
+      "device": "PC2",
+      "line": "ping 192.168.1.11",
+      "t": 1797527921513
+     },
+     {
+      "device": "PC2",
+      "line": "ping 192.168.10.11",
+      "t": 1797527926451
+     },
+     {
+      "device": "PC1",
+      "line": "tracert 192.168.20.12",
+      "t": 1797527949260
+     }
+    ],
     "tasks": [
      true,
      true,
