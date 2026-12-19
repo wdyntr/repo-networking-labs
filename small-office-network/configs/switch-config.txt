@@ -54,6 +54,7 @@ VLAN 40 - Voice vlan endpoint
 interface f0/4
 switchport mode access
 switchport access vlan 40
+switchport voice vlan 20
 exit
 
 ==========================================
