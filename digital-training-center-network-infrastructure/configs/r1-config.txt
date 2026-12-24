@@ -1,0 +1,165 @@
+DEVICE: R1
+=========================================
+
+enable
+configure terminal
+
+==========================================
+physical interface 
+==========================================
+
+hostname r1
+
+interface g0/0/0
+no shutdown
+exit
+
+==========================================
+VLAN 10 - Admin 
+Network: 192.168.50.128/27
+Gateway: 192.168.50.129
+==========================================
+
+interface g0/0/0.10 
+encapsulation dot1Q 10
+ ip address 192.168.50.129 255.255.255.224
+ ip helper-address 192.168.50.178
+ ipv6 address 2001:DB8:ACAD:10::1/64
+exit
+
+==========================================
+VLAN 20 - Lab 
+Network: 192.168.50.0/26
+Gateway: 192.168.50.1
+==========================================
+
+interface g0/0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.50.1 255.255.255.192
+ ip helper-address 192.168.50.178
+ ipv6 address 2001:DB8:ACAD:20::1/64
+exit
+
+==========================================
+VLAN 30 - Wlan 
+Network: 192.168.50.64/26
+Gateway: 192.168.50.65
+==========================================
+
+interface g0/0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.50.65 255.255.255.192
+ ip helper-address 192.168.50.178
+ ipv6 address 2001:DB8:ACAD:30::1/64
+exit
+
+==========================================
+VLAN 40 - Voice
+Network: 192.168.50.160/28
+Gateway: 192.168.50.161
+==========================================
+
+interface g0/0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.50.161 255.255.255.240
+ ip helper-address 192.168.50.178
+ ipv6 address 2001:DB8:ACAD:40::1/64
+exit
+
+==========================================
+VLAN 50 - Server
+Network: 192.168.50.176/28
+Gateway: 192.168.50.177
+==========================================
+
+interface g0/0/0.50
+ encapsulation dot1Q 50
+ ip address 192.168.50.177 255.255.255.240
+ ipv6 address 2001:DB8:ACAD:50::1/64
+exit
+
+==========================================
+VLAN 99 - Management 
+Network: 192.168.50.192/29
+Gateway: 192.168.50.193
+==========================================
+
+interface g0/0/0.99
+ encapsulation dot1Q 99
+ ip address 192.168.50.193 255.255.255.248
+ ipv6 address 2001:DB8:ACAD:99::1/64
+exit
+
+==========================================
+VLAN 999 - Native 
+==========================================
+
+interface g0/0/0.999
+ encapsulation dot1Q 999 native
+ no ip address
+exit
+
+==========================================
+DHCP EXCLUDED ADDRESSES
+==========================================
+
+ip dhcp excluded-address 192.168.50.177
+ip dhcp excluded-address 192.168.50.129
+ip dhcp excluded-address 192.168.50.193 192.168.50.195 
+ip dhcp excluded-address 192.168.50.1
+ip dhcp excluded-address 192.168.50.65
+ip dhcp excluded-address 192.168.50.161
+
+==========================================
+SSH Configuration
+==========================================
+
+enable secret (password)
+
+Local SSH user
+username netadmin privilege 15 secret (password)
+
+Domain name 
+ip domain-name office.local
+
+Generate RSA key
+crypto key generate rsa
+
+Enable SSH version 2
+ip ssh version 2
+
+==========================================
+SSH Access Control List 
+Only Administrator PC is allowed
+Admin IP: 192.168.50.130-131
+==========================================
+
+ip access-list standard ssh-router-admin
+ permit host 192.168.50.131
+ permit host 192.168.50.130
+ deny any
+exit
+
+==========================================
+VTY Configuration
+VTY 0-4: 5 virtual terminal lines
+==========================================
+
+line vty 0 4
+login local
+transport input ssh
+access-class ssh-router-admin in
+exit
+
+==========================================
+IPv6 Routing Configuration
+==========================================
+
+ipv6 unicast-routing
+
+==========================================
+save konfigurasi
+==========================================
+
+end
+copy running-config startup-config

@@ -1,0 +1,61 @@
+Device: server-dhcp-dns 
+Function: server dhcp & dns 
+==========================================
+
+1. Konfigurasi Network
+==========================================
+
+IPv4 Address       : 192.168.50.178
+Subnet Mask        : 255.255.255.240 (/28)
+Default Gateway    : 192.168.50.177
+DNS Server         : 192.168.50.178
+
+DHCP Service       : ON
+DNS Service        : ON
+
+Server1 berada pada vlan 50 yang menyediakan layanan dhcp
+untuk vlan admin, lab, wlan, dan voice. Router r1 meneruskan
+permintaan dhcp dari vlan client menggunakan dhcp relay.
+
+2. Konfigurasi dhcp pool 
+==========================================
+
+Pool: admin
+Network            : 192.168.50.128/27
+Subnet Mask        : 255.255.255.224
+Default Gateway    : 192.168.50.129
+Start IP Address   : 192.168.50.130
+
+Pool: lab 
+Network            : 192.168.50.0/26
+Subnet Mask        : 255.255.255.192
+Default Gateway    : 192.168.50.1
+Start IP Address   : 192.168.50.2
+
+Pool: wlan
+Network            : 192.168.50.64/26
+Subnet Mask        : 255.255.255.192
+Default Gateway    : 192.168.50.65
+Start IP Address   : 192.168.50.66
+
+Pool: voice
+Network            : 192.168.50.160/28
+Subnet Mask        : 255.255.255.240
+Default Gateway    : 192.168.50.161
+Start IP Address   : 192.168.50.162
+
+3. Konfigurasi dns  
+==========================================
+
+DNS service        : ON
+
+DNS Record 
+Name               : intranet.office.local
+Type               : A Record
+Address            : 192.168.50.179
+
+4. Ringkasan
+==========================================
+
+- DHCP: Menyediakan konfigurasi IPv4 address untuk vlan admin, lab, wlan dan voice device.
+- DNS: Mengubah intranet.office.local menjadi 192.168.50.179.

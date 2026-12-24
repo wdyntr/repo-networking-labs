@@ -1,0 +1,34 @@
+Device: server intranet
+Function: Intranet / http server 
+==========================================
+
+1. Konfigurasi Network
+==========================================
+
+IPv4 Address       : 192.168.50.179
+Subnet Mask        : 255.255.255.240 (/28)
+Default Gateway    : 192.168.50.177
+DNS Server         : 192.168.50.178
+
+DHCP Service       : OFF
+HTTP Service       : ON
+
+2. Konfigurasi HTTP 
+==========================================
+
+HTTP Service       : ON
+
+Server2 menyediakan halaman HTML internal untuk portal digital training center.
+
+Akses menggunakan alamat IP:
+http://192.168.50.179
+
+Akses menggunakan hostname melalui DNS Server1:
+http://intranet.office.local
+
+3. Ringkasan
+==========================================
+
+- HTTP: Menyajikan halaman intranet.
+- DNS: Menggunakan Server1 untuk resolusi hostname.
+- DHCP: OFF, karena server2 menggunakan konfigurasi IPv4 statis.

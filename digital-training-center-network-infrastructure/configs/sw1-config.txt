@@ -1,0 +1,133 @@
+Device: SWITCH0
+Function: VLAN, TRUNK & SECURE SSH
+==========================================
+
+enable
+configure terminal
+
+set hostname
+hostname sw1
+
+==========================================
+Konfigurasi VLAN
+==========================================
+
+vlan 10
+name admin 
+exit
+
+vlan 20
+exit
+
+vlan 30
+exit
+
+vlan 40
+exit
+
+vlan 50
+name server
+exit 
+
+vlan 99
+name management
+exit
+
+vlan 999
+name native-vlan
+exit
+==========================================
+Konfigurasi access port 
+==========================================
+
+VLAN 10 - Admin PC
+interface range f0/1-2
+switchport mode access
+switchport access vlan 10
+exit
+
+VLAN 50 - Server
+interface range f0/3-4
+switchport mode access
+switchport access vlan 50
+exit
+
+==========================================
+Konfigurasi Trunk 
+Connection:
+R1 G0/0/0 <-> SW1 Gi0/1
+SW1 Gi0/2 <-> SW2 Gi0/1
+==========================================
+
+interface g0/1 
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,99,999
+ switchport mode trunk
+exit 
+
+interface g0/2 
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 20,30,40,99,999
+ switchport mode trunk
+exit
+
+==========================================
+Swtich Management SVI
+VLAN 99 - Management
+==========================================
+
+interface vlan 99
+ ip address 192.168.50.194 255.255.255.248
+ no shutdown
+exit
+
+Default gateway untuk management
+ip default-gateway 192.168.50.193
+
+==========================================
+SSH Configuration
+==========================================
+
+enable secret (password)
+
+Local SSH user
+username netadmin secret (password)
+
+Domain name 
+ip domain-name office.local
+
+Generate RSA key
+crypto key generate rsa
+
+Enable SSH version 2
+ip ssh version 2
+
+==========================================
+SSH Access Control List 
+Only Administrator PC is allowed
+Admin IP: 192.168.50.130-131
+==========================================
+
+ip access-list standard ssh-admin-only
+ permit host 192.168.50.130
+ permit host 192.168.50.131
+ deny any
+exit
+
+==========================================
+VTY Configuration
+VTY 0-5: 6 virtual terminal lines
+==========================================
+
+line vty 0 5
+ access-class ssh-admin-only in
+ login local
+ transport input ssh
+exit
+
+==========================================
+save konfigurasi
+==========================================
+
+end
+copy running-config startup-config

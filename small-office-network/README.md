@@ -17,7 +17,7 @@ Setiap departemen menggunakan VLAN dan subnet IP yang berbeda untuk menerapkan s
 
 ## Topologi Jaringan
 
-![Topologi Small Office Network](./topology/topology.png)
+![Topologi Small Office Network](./topology/topologi.png)
 
 **Rancangan Jaringan:**
 - Satu router.
@@ -91,7 +91,7 @@ Jaringan dibagi menggunakan metode Variable Length Subnet Masking (VLSM).
 - Mengizinkan akses SSH hanya dari Admin PC (`172.16.40.131`).
 - Menolak akses SSH dari alamat IP lainnya.
 
-## Verifikasi dan Pengujian
+<!-- ## Verifikasi dan Pengujian
 
 Pengujian berikut dilakukan untuk memastikan konfigurasi jaringan berjalan sesuai rancangan.
 
@@ -102,7 +102,7 @@ Pengujian berikut dilakukan untuk memastikan konfigurasi jaringan berjalan sesua
 | Komunikasi antar-VLAN | Berhasil |
 | SSH dari Admin PC | Diizinkan |
 | SSH dari perangkat VLAN lainnya | Ditolak |
-| Akses ke management switch | Berhasil |
+| Akses ke management switch | Berhasil | -->
 
 ## Tujuan Pembelajaran
 
@@ -116,11 +116,9 @@ Melalui proyek ini, saya mempraktikkan:
 - Mengelola perangkat jaringan dari jarak jauh menggunakan SSH.
 - Menerapkan ACL untuk membatasi akses administratif.
 - Melakukan troubleshooting dasar pada jaringan.
-
+<!-- 
 ## Status Proyek
 
 **Status: Selesai — Implementasi Inti**
 
-Proyek ini telah berhasil mengimplementasikan dan menguji konfigurasi dasar jaringan kantor kecil, termasuk VLAN, Inter-VLAN Routing, DHCP, serta manajemen switch menggunakan SSH dengan pembatasan akses berbasis ACL.
-
-Pengembangan selanjutnya dapat mencakup Layer 3 Switching, IPv6, Wireless LAN, implementasi Voice VLAN menggunakan IP Phone, dan skenario troubleshooting tambahan.
+Proyek ini telah berhasil mengimplementasikan dan menguji konfigurasi dasar jaringan kantor kecil, termasuk VLAN, Inter-VLAN Routing, DHCP, serta manajemen switch menggunakan SSH dengan pembatasan akses berbasis ACL. -->
